@@ -1,10 +1,10 @@
-# PingPilot: Database Schema
+# Tracebit: Database Schema
 
-**Version:** 1.0 | **Owner:** Aditya | **Status:** Draft | **Companion to:** PingPilot PRD, Technical Design Document, and API Specification
+**Version:** 1.0 | **Owner:** Aditya | **Status:** Draft | **Companion to:** Tracebit PRD, Technical Design Document, and API Specification
 
 ## 1. Overview
 
-PingPilot stores all data in MongoDB Atlas, accessed through Mongoose. There are 12 collections. Every user-owned document carries `userId` (the Clerk user id string), and every query filters by it.
+Tracebit stores all data in MongoDB Atlas, accessed through the MongoDB Node.js driver. The running server uses the native driver (not Mongoose). There are 12 collections. Every user-owned document carries `userId` (the Clerk user id string), and every query filters by it.
 
 **Decisions**
 
@@ -222,7 +222,9 @@ Index: unique `{ userId: 1, day: 1 }`. Updated with an atomic `$inc` upsert; the
 
 Indexes: unique `{ key: 1 }`; TTL `{ createdAt: 1 }` with 24 hours. Including `userId` in the key prevents one user from reading another user's cached output.
 
-## 5. Mongoose sketches
+## 5. Mongoose sketches (illustrative)
+
+These sketches describe the intended model constraints; the current server enforces the applicable indexes through the native MongoDB driver.
 
 ```js
 const monitorSchema = new Schema({

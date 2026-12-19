@@ -1,10 +1,10 @@
-# PingPilot: Technical Design Document
+# Tracebit: Technical Design Document
 
-**Version:** 1.0 | **Owner:** Aditya | **Status:** Draft | **Companion to:** PingPilot PRD
+**Version:** 1.0 | **Owner:** Aditya | **Status:** Draft | **Companion to:** Tracebit PRD
 
 ## 1. Purpose and scope
 
-This document defines how PingPilot is built: architecture, modules, data design, and the key algorithms for the API tester, endpoint monitoring, virtual users, and AI features. Endpoint-level request and response shapes live in the separate API Specification.
+This document defines how Tracebit is built: architecture, modules, data design, and the key algorithms for the API tester, endpoint monitoring, virtual users, and AI features. Endpoint-level request and response shapes live in the separate API Specification.
 
 **Design principles**
 
@@ -32,7 +32,7 @@ This document defines how PingPilot is built: architecture, modules, data design
 ## 3. Repository structure
 
 ```
-pingpilot/
+tracebit/
   client/
     src/features/{tester,monitors,loadtests,ai}
     src/components, src/lib/api.js
@@ -125,7 +125,7 @@ const m = await Monitor.findOneAndUpdate(
 
 **Recovery on restart:** nothing in memory is required; the loop re-queries MongoDB, and expired locks free stuck monitors automatically.
 
-**Domain verification:** user adds a TXT record `_pingpilot.<domain>` or hosts `/.well-known/pingpilot.txt` with a generated token. Monitors and load tests require a verified domain.
+**Domain verification:** user adds a TXT record `_tracebit.<domain>` or hosts `/.well-known/tracebit.txt` with a generated token. Monitors and load tests require a verified domain.
 
 ## 8. Virtual users (load runner)
 

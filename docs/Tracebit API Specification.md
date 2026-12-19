@@ -1,6 +1,6 @@
-# PingPilot: API Specification
+# Tracebit: API Specification
 
-**Version:** 1.0 | **Owner:** Aditya | **Status:** Draft | **Companion to:** PingPilot PRD and Technical Design Document
+**Version:** 1.0 | **Owner:** Aditya | **Status:** Draft | **Companion to:** Tracebit PRD and Technical Design Document
 
 ## 1. Conventions
 
@@ -181,9 +181,9 @@ Completed job:
   "id": "6661bb...",
   "domain": "example.com",
   "status": "pending",
-  "txtHost": "_pingpilot.example.com",
-  "txtValue": "pingpilot-verify=9f3a...",
-  "wellKnownPath": "/.well-known/pingpilot.txt"
+  "txtHost": "_tracebit.example.com",
+  "txtValue": "tracebit-verify=9f3a...",
+  "wellKnownPath": "/.well-known/tracebit.txt"
 }
 ```
 
@@ -339,4 +339,4 @@ Limited responses return `429` with `Retry-After` in seconds.
 
 - The History routes need a `history` collection (userId, request summary, status, createdAt, TTL 30 days), which is not yet in the Technical Design Document.
 - Add Zod schemas for every body above and reuse them for client-side validation.
-- Publish this spec as an OpenAPI 3.1 file once routes stabilize, so PingPilot can also import its own API.
+- Publish this spec as an OpenAPI 3.1 file once routes stabilize, so Tracebit can also import its own API.

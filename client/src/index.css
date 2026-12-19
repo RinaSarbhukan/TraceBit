@@ -1,0 +1,160 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --obsidian: #0b0b0d;
+  --obsidian-2: #16161a;
+  --sidebar-bg: #0b0b0d;
+  --sidebar-border: #1b1b20;
+
+  --text: #0b0b0d;
+  --text-muted: #656570;
+  --paper: #ffffff;
+  --paper-2: #f7f7f5;
+  --paper-3: #efefec;
+
+  --sunrise: #ffb800;
+  --sunrise-bright: #ffd233;
+  --sunrise-soft: #fff6d6;
+  --sunrise-text: #8c5900;
+  --on-sunrise: #0b0b0d;
+
+  --accent-solid: #0b0b0d;
+  --accent-solid-text: #ffffff;
+
+  --border: rgba(11, 11, 13, 0.09);
+  --border-strong: rgba(11, 11, 13, 0.18);
+  --split-pill: rgba(11, 11, 13, 0.2);
+
+  --glass-topbar: rgba(255, 255, 255, 0.82);
+  --glass-subheader: rgba(250, 250, 249, 0.85);
+  --glass-sheet: rgba(255, 255, 255, 0.9);
+  --glass-sheet-border: rgba(255, 255, 255, 0.75);
+  --glass-sheet-inset: rgba(255, 255, 255, 0.9);
+
+  --ok: #0f7b58;
+  --ok-bg: #e9f7f1;
+  --warn: #b36b00;
+  --warn-bg: #fff4d9;
+  --err: #c92a2a;
+  --err-bg: #fdecec;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --sidebar-bg: #08080a;
+  --sidebar-border: rgba(255, 255, 255, 0.09);
+
+  --text: #f4f4f6;
+  --text-muted: #9898a4;
+  --paper: #0f0f12;
+  --paper-2: #16161b;
+  --paper-3: #22222a;
+
+  --sunrise-soft: rgba(255, 184, 0, 0.16);
+  --sunrise-text: #ffd233;
+
+  --accent-solid: #f4f4f6;
+  --accent-solid-text: #0b0b0d;
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --split-pill: rgba(255, 255, 255, 0.22);
+
+  --glass-topbar: rgba(15, 15, 18, 0.8);
+  --glass-subheader: rgba(22, 22, 27, 0.85);
+  --glass-sheet: rgba(22, 22, 27, 0.9);
+  --glass-sheet-border: rgba(255, 255, 255, 0.12);
+  --glass-sheet-inset: rgba(255, 255, 255, 0.06);
+
+  --ok: #38d9a9;
+  --ok-bg: rgba(56, 217, 169, 0.14);
+  --warn: #ffd233;
+  --warn-bg: rgba(255, 184, 0, 0.16);
+  --err: #ff8787;
+  --err-bg: rgba(255, 107, 107, 0.16);
+
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+  background: var(--paper);
+  color: var(--text);
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms ease-out, background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--sunrise);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  button:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -1,10 +1,10 @@
-# PingPilot: Product Requirements Document
+# Tracebit: Product Requirements Document
 
 **Version:** 1.0 | **Owner:** Aditya | **Status:** Draft
 
 ## 1. Overview
 
-PingPilot is a web platform that lets developers **test APIs**, **monitor endpoint uptime**, and **simulate virtual users** from one place, with AI assistance for setup and for explaining results. The user enters a website URL, and PingPilot auto-detects its endpoints and turns them into a ready-to-use collection that feeds all three features.
+Tracebit is a web platform that lets developers **test APIs**, **monitor endpoint uptime**, and **simulate virtual users** from one place, with AI assistance for setup and for explaining results. The user enters a website URL, and Tracebit auto-detects its endpoints and turns them into a ready-to-use collection that feeds all three features.
 
 ## 2. Why we need it
 

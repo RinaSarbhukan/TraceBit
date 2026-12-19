@@ -1,6 +1,6 @@
-# PingPilot: Phase and Task Plan
+# Tracebit: Phase and Task Plan
 
-**Version:** 1.0 | **Owner:** Aditya | **Status:** Draft | **Companion to:** PingPilot PRD and Technical Design Document
+**Version:** 1.0 | **Owner:** Aditya | **Status:** Draft | **Companion to:** Tracebit PRD and Technical Design Document
 
 Part 1 (API Tester) ships first, then the AI core, then Part 2 (Monitoring), then Part 3 (Virtual Users), then launch.
 
@@ -28,7 +28,7 @@ Part 1 (API Tester) ships first, then the AI core, then Part 2 (Monitoring), the
 | M2: AI core | A user can describe a request in words and get a filled request, get suggested assertions, and see an explanation for a failed response, within the daily quota |
 | M3: Monitoring | A verified domain's endpoint is checked on schedule, the dashboard shows uptime and latency, and a down and recovery email arrives once per incident |
 | M4: Virtual Users | A user can run a capped load test on a verified domain, watch live metrics, stop it, and download a report |
-| M5: Launch | The app is deployed, documented, and monitored by PingPilot itself |
+| M5: Launch | The app is deployed, documented, and monitored by Tracebit itself |
 
 ## 4. Tasks by phase
 
@@ -282,7 +282,7 @@ Done when: a 20-user, 30-second test completes and `worker.terminate()` stops a 
 #### Phase 4.2 Deployment
 
 - [ ] 4.2.1 API on Render or Railway, client on Vercel or Netlify, Atlas IP allowlist, and environment variables
-- [ ] 4.2.2 Health check, and a PingPilot monitor on PingPilot's own API
+- [ ] 4.2.2 Health check, and a Tracebit monitor on Tracebit's own API
 
 #### Phase 4.3 Documentation and policies
 
