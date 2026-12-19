@@ -32,6 +32,12 @@ Open `http://localhost:5173`.
 
 The Vite development server forwards `/api` requests to `http://localhost:3001`, so the browser uses the same origin for the client and API. For a separately hosted API, set `VITE_API_BASE` to its base URL in the client environment.
 
+## Deploying on Vercel
+
+The root `vercel.json` defines the Vite client and Express API as services, routes `/api/*` to the API, and sends other paths to the client. The unused `clerk-react` starter is not included in the Vercel project. The browser uses the public `/api` route, so no service binding is needed.
+
+Set `MONGODB_URI` and a `JWT_SECRET` of at least 32 characters in the Vercel project environment for the server service. Add `GROQ_API_KEY`, `RESEND_API_KEY`, and `EMAIL_FROM` there as needed. Vercel functions do not keep the in-process monitor scheduler running between requests; scheduled monitor checks need a separate persistent worker or scheduled execution setup.
+
 To test an endpoint running at `http://localhost:5000` through the request proxy, set `ALLOW_LOCALHOST_PROXY=true` in `server/.env` and restart the API. This development-only option permits only `localhost:5000` when it resolves exclusively to loopback addresses; private and internal targets remain blocked, and the option is disabled in production.
 
 API rate limits are disabled by default outside production for local development. They remain enabled in production unless `DISABLE_RATE_LIMIT=true` is explicitly set.
