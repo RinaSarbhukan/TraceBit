@@ -30,13 +30,21 @@ npm run dev:client
 
 Open `http://localhost:5173`.
 
-The Vite development server forwards `/api` requests to `http://localhost:3001`, so the browser uses the same origin for the client and API. For a separately hosted API, set `VITE_API_BASE` to its base URL in the client environment.
+The Vite development server forwards `/api` requests to `http://localhost:3001`, so the browser uses the same origin for the client and API. For separate frontend and backend deployments, set `VITE_API_BASE` to the backend's public origin in the frontend build environment.
 
-## Deploying on Vercel
+## Deploying frontend and backend separately
 
-The root `vercel.json` defines the Vite client and Express API as services, routes `/api/*` to the API, and sends other paths to the client. The unused `clerk-react` starter is not included in the Vercel project. The browser uses the public `/api` route, so no service binding is needed.
+The frontend and API can be deployed as separate Vercel projects from this repository:
 
-Set `MONGODB_URI` and a `JWT_SECRET` of at least 32 characters in the Vercel project environment for the server service. Add `GROQ_API_KEY`, `RESEND_API_KEY`, and `EMAIL_FROM` there as needed. Vercel functions do not keep the in-process monitor scheduler running between requests; scheduled monitor checks need a separate persistent worker or scheduled execution setup.
+1. Create a frontend project with **Root Directory** set to `client`. Vercel detects Vite and builds the app from that directory.
+2. Create an API project with **Root Directory** set to `server`. Vercel detects the Express app exported from `index.js`. For a different Node.js host, use `npm start`.
+3. Set `VITE_API_BASE` in the frontend project's environment to the API's public origin, for example `https://your-api.example.com` (no trailing slash). This is a public build-time value, not a secret; changing it requires a new frontend deployment.
+4. Set `CLIENT_ORIGIN` in the API project's environment to the frontend's exact origin, such as `https://your-frontend.example.com`. Multiple trusted origins can be comma-separated. The API only enables CORS for these origins.
+5. Set `MONGODB_URI` and a `JWT_SECRET` of at least 32 characters in the API project's environment. Add `MONGODB_DB`, `GROQ_API_KEY`, `RESEND_API_KEY`, and `EMAIL_FROM` there as needed.
+
+The root multi-service Vercel configuration is intentionally not used for this setup. Configure each project's root directory separately. Allow the API host's outbound IPs in MongoDB Atlas Network Access; the frontend does not connect to MongoDB.
+
+Vercel functions do not keep the in-process monitor scheduler running between requests; scheduled monitor checks need a separate persistent worker or scheduled execution setup.
 
 To test an endpoint running at `http://localhost:5000` through the request proxy, set `ALLOW_LOCALHOST_PROXY=true` in `server/.env` and restart the API. This development-only option permits only `localhost:5000` when it resolves exclusively to loopback addresses; private and internal targets remain blocked, and the option is disabled in production.
 

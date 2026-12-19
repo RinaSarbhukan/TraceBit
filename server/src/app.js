@@ -37,7 +37,8 @@ export function createApp(overrides = {}) {
   })
 
   const app = express()
-  app.use(cors({ origin: config.clientOrigin }))
+  const clientOrigins = config.clientOrigin.split(',').map((origin) => origin.trim()).filter(Boolean)
+  app.use(cors({ origin: clientOrigins }))
   app.use(express.json({ limit: '1mb' }))
 
   app.get('/health', (_req, res) => {

@@ -27,6 +27,38 @@ async function startTestServer(overrides = {}) {
   }
 }
 
+test('CORS allows only configured frontend origins', async () => {
+  const srv = await startTestServer({
+    config: { clientOrigin: 'https://tracebit.example, https://preview.tracebit.example' }
+  })
+
+  try {
+    for (const origin of ['https://tracebit.example', 'https://preview.tracebit.example']) {
+      const response = await fetch(`${srv.baseUrl}/api/auth/register`, {
+        method: 'OPTIONS',
+        headers: {
+          Origin: origin,
+          'Access-Control-Request-Method': 'POST',
+          'Access-Control-Request-Headers': 'content-type,authorization'
+        }
+      })
+      assert.equal(response.headers.get('access-control-allow-origin'), origin)
+    }
+
+    const untrustedOrigin = await fetch(`${srv.baseUrl}/api/auth/register`, {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://untrusted.example',
+        'Access-Control-Request-Method': 'POST',
+        'Access-Control-Request-Headers': 'content-type,authorization'
+      }
+    })
+    assert.equal(untrustedOrigin.headers.get('access-control-allow-origin'), null)
+  } finally {
+    await srv.close()
+  }
+})
+
 test('API Tester integration: proxy, environments, collections, history, and detect', async () => {
   const capturedUpstream = []
   const mockFetch = async (url, opts) => {
