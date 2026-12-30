@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/monitor-tick.js": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "monitor-tick": {
+      "schedule": "*/15 * * * *",
+      "function": "api/monitor-tick"
+    }
+  }
+}
