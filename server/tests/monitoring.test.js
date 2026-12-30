@@ -281,3 +281,57 @@ test('EMAIL_FROM takes precedence over the legacy ALERT_FROM_EMAIL setting', () 
     else process.env.ALERT_FROM_EMAIL = originalAlertFrom
   }
 })
+
+test('POST /api/cron/monitor-tick requires CRON_SECRET and runs due monitors', async () => {
+  let called = 0
+  const mockFetch = async (url) => {
+    called += 1
+    return {
+      statusCode: 200,
+      statusText: 'OK',
+      headers: { 'content-type': 'application/json' },
+      buffer: Buffer.from('{"ok":true}'),
+      sizeBytes: 11,
+      truncated: false,
+      resolvedUrl: url
+    }
+  }
+
+  const srv = await startTestServer({
+    fetchFn: mockFetch,
+    lookupFn: async () => [{ address: '93.184.216.34', family: 4 }],
+    config: { cronSecret: 'test-cron-secret-value-123456' }
+  })
+
+  try {
+    const monRes = await fetch(`${srv.baseUrl}/api/monitors`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Cron Check', url: 'https://api.example.com/health', intervalSec: 60 })
+    })
+    assert.equal(monRes.status, 201)
+
+    const unauth = await fetch(`${srv.baseUrl}/api/cron/monitor-tick`, { method: 'POST' })
+    assert.equal(unauth.status, 401)
+    assert.equal(called, 0)
+
+    const wrong = await fetch(`${srv.baseUrl}/api/cron/monitor-tick`, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer wrong-secret' }
+    })
+    assert.equal(wrong.status, 401)
+    assert.equal(called, 0)
+
+    const ok = await fetch(`${srv.baseUrl}/api/cron/monitor-tick`, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer test-cron-secret-value-123456' }
+    })
+    assert.equal(ok.status, 200)
+    const body = await ok.json()
+    assert.equal(body.ok, true)
+    assert.equal(body.checked, 1)
+    assert.equal(called, 1)
+  } finally {
+    await srv.close()
+  }
+})

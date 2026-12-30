@@ -1,4 +1,5 @@
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import crypto from 'node:crypto'
 import dotenv from 'dotenv'
 import { MongoClient } from 'mongodb'
 import express from 'express'
@@ -52,6 +53,24 @@ export function createApp(overrides = {}) {
 
   // Public unauthenticated status page endpoint
   app.use('/api/status', createPublicStatusRouter({ store }))
+
+  // Scheduled monitor check endpoint (protected by CRON_SECRET bearer token)
+  app.post('/api/cron/monitor-tick', async (req, res, next) => {
+    const secret = config.cronSecret
+    const authHeader = req.headers.authorization || ''
+    const expected = `Bearer ${secret}`
+    const providedBuf = Buffer.from(authHeader)
+    const expectedBuf = Buffer.from(expected)
+    if (!secret || providedBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(providedBuf, expectedBuf)) {
+      return res.status(401).json({ error: { code: 'UNAUTHENTICATED', message: 'Unauthorized.' } })
+    }
+    try {
+      const checked = await scheduler.tick(Date.now())
+      return res.json({ ok: true, checked })
+    } catch (err) {
+      return next(err)
+    }
+  })
 
   app.use(
     '/api/auth',

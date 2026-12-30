@@ -25,6 +25,7 @@ export function getConfig() {
     mongoDbName: process.env.MONGODB_DB || 'tracebit',
     encryptionKey: resolveEncryptionKey(),
     jwtSecret: process.env.JWT_SECRET || '',
+    cronSecret: process.env.CRON_SECRET || '',
     disableRateLimit,
     enableScheduler: process.env.ENABLE_SCHEDULER !== 'false',
     resendApiKey: process.env.RESEND_API_KEY || '',
